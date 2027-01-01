@@ -1,6 +1,7 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth/client";
+import { GROK_PROVIDERS, signIn } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { LoadingScreen } from "@/components/shell";
 import { Button, ErrorNote, Field } from "@/components/ui";
@@ -98,6 +99,20 @@ function LoginPage() {
         >
           {mode === "create" ? m.login.haveAccount : m.login.newHere}
         </button>
+        <div className="my-5 h-px bg-line" />
+        <div className="space-y-2">
+          {GROK_PROVIDERS.map((provider) => (
+            <Button
+              key={provider.providerId}
+              type="button"
+              variant="secondary"
+              className="w-full"
+              onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
+            >
+              {m.login.continueWith(provider.label)}
+            </Button>
+          ))}
+        </div>
       </div>
     </main>
   );

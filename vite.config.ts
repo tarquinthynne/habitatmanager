@@ -157,6 +157,10 @@ export default defineConfig(({ command, isPreview }) => ({
     strictPort: true,
   },
   resolve: { tsconfigPaths: true },
+  ssr: {
+    // Force-bundle tslib so Radix UI components can find it in Vercel serverless functions
+    noExternal: ["tslib", /^@radix-ui\//],
+  },
   plugins: [
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
@@ -175,6 +179,8 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            // Explicitly trace tslib so it is included in the serverless function
+            traceDeps: ["tslib"],
           }),
         ]
       : []),
